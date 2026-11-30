@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.ui.unit.dp
+import com.example.riocshop.ui.screens.productlist.ProductListScreen
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -33,10 +34,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             RiocShopTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    ProductListScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }

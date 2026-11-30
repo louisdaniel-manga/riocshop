@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">RiocShop</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="error_network">Connexion impossible. Vérifiez votre réseau.</string>
+    <string name="error_http">Le serveur a répondu avec une erreur (%1$d).</string>
+    <string name="error_unknown">Une erreur inattendue est survenue.</string>
+    <string name="price_format">%1$.2f $</string>
+    <string name="rating_format">★ %1$.1f</string>
 </resources>
