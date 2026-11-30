@@ -1,0 +1,31 @@
+package com.example.riocshop.ui.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.riocshop.ui.screens.productdetail.ProductDetailScreen
+import com.example.riocshop.ui.screens.productlist.ProductListScreen
+
+@Composable
+fun AppNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController()
+) {
+    NavHost(
+        navController = navController,
+        startDestination = ProductList,
+        modifier = modifier
+    ) {
+        composable<ProductList> {
+            ProductListScreen(
+                onProductClick = { id -> navController.navigate(ProductDetail(id)) }
+            )
+        }
+        composable<ProductDetail> {
+            ProductDetailScreen(onBack = { navController.popBackStack() })
+        }
+    }
+}

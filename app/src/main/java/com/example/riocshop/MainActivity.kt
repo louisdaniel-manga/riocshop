@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.ui.unit.dp
+import com.example.riocshop.ui.navigation.AppNavHost
 import com.example.riocshop.ui.screens.productlist.ProductListScreen
 
 @AndroidEntryPoint
@@ -33,9 +34,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RiocShopTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ProductListScreen(modifier = Modifier.padding(innerPadding))
-                }
+                AppNavHost()
             }
         }
     }

@@ -10,8 +10,11 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -28,6 +31,7 @@ import com.example.riocshop.domain.model.AppError
 import com.example.riocshop.ui.components.ProductCard
 import com.example.riocshop.ui.theme.RiocShopTheme
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProductListScreen(
     modifier: Modifier = Modifier,
@@ -35,12 +39,19 @@ fun ProductListScreen(
     viewModel: ProductListViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
-    ProductListContent(
-        state = state,
-        onRetry = viewModel::loadProducts,
-        onProductClick = onProductClick,
-        modifier = modifier
-    )
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            CenterAlignedTopAppBar(title = { Text(stringResource(R.string.app_name)) })
+        }
+    ) { innerPadding ->
+        ProductListContent(
+            state = state,
+            onRetry = viewModel::loadProducts,
+            onProductClick = onProductClick,
+            modifier = Modifier.padding(innerPadding)
+        )
+    }
 }
 
 @Composable
