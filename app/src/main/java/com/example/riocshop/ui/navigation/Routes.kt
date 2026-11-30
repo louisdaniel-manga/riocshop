@@ -1,0 +1,9 @@
+package com.example.riocshop.ui.navigation
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object ProductList
+
+@Serializable
+data class ProductDetail(val productId: Int)

@@ -6,4 +6,9 @@
     <string name="error_unknown">Une erreur inattendue est survenue.</string>
     <string name="price_format">%1$.2f $</string>
     <string name="rating_format">★ %1$.1f</string>
+    <string name="action_back">Retour</string>
+    <string name="detail_in_stock">En stock : %1$d</string>
+    <string name="detail_out_of_stock">Rupture de stock</string>
+    <string name="detail_discount">-%1$.0f %%</string>
+    <string name="detail_reviews">Avis</string>
 </resources>
