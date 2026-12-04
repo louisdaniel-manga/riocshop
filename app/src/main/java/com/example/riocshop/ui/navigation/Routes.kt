@@ -10,3 +10,9 @@ data class ProductDetail(val productId: Int)
 
 @Serializable
 data object Favorites
+
+@Serializable
+data object Login
+
+@Serializable
+data object Profile

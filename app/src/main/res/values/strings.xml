@@ -31,4 +31,7 @@
     <string name="login_action">Se connecter</string>
     <string name="login_hint">Compte de test : emilys / emilyspass</string>
     <string name="error_invalid_credentials">Identifiants incorrects.</string>
+    <string name="nav_profile">Profil</string>
+    <string name="profile_guest">Connectez-vous pour accéder à votre profil et à votre panier.</string>
+    <string name="profile_logout">Se déconnecter</string>
 </resources>

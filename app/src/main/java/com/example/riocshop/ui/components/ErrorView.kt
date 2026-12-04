@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.example.riocshop.R
 import com.example.riocshop.domain.model.AppError
 
+
 @Composable
 fun ErrorView(
     error: AppError,
@@ -34,11 +35,4 @@ fun ErrorView(
         )
         Button(onClick = onRetry) { Text(stringResource(R.string.action_retry)) }
     }
-}
-
-@Composable
-private fun AppError.message(): String = when (this) {
-    AppError.Network -> stringResource(R.string.error_network)
-    is AppError.Http -> stringResource(R.string.error_http, code)
-    AppError.Unknown -> stringResource(R.string.error_unknown)
 }

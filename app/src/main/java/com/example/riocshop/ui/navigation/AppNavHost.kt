@@ -7,8 +7,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.riocshop.ui.screens.favorites.FavoritesScreen
+import com.example.riocshop.ui.screens.login.LoginScreen
 import com.example.riocshop.ui.screens.productdetail.ProductDetailScreen
 import com.example.riocshop.ui.screens.productlist.ProductListScreen
+import com.example.riocshop.ui.screens.profile.ProfileScreen
 
 @Composable
 fun AppNavHost(
@@ -30,6 +32,15 @@ fun AppNavHost(
         }
         composable<ProductDetail> {
             ProductDetailScreen(onBack = { navController.popBackStack() })
+        }
+        composable<Profile> {
+            ProfileScreen(onLoginClick = { navController.navigate(Login) })
+        }
+        composable<Login> {
+            LoginScreen(
+                onLoggedIn = { navController.popBackStack() },
+                onBack = { navController.popBackStack() }
+            )
         }
     }
 }

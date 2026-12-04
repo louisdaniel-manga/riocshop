@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.riocshop.R
 
@@ -13,5 +14,6 @@ enum class TopLevelDestination(
     val icon: ImageVector
 ) {
     HOME(ProductList, R.string.nav_home, Icons.Filled.Home),
-    FAVORITES(Favorites, R.string.nav_favorites, Icons.Filled.Favorite)
+    FAVORITES(Favorites, R.string.nav_favorites, Icons.Filled.Favorite),
+    PROFILE(Profile, R.string.nav_profile, Icons.Filled.Person)
 }
