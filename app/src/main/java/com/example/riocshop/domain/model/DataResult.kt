@@ -10,5 +10,6 @@ sealed interface DataResult<out T> {
 sealed interface AppError{
     data object Network : AppError
     data class Http(val code: Int) : AppError
+    data object InvalidCredentials : AppError
     data object Unknown : AppError
 }
