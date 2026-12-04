@@ -16,3 +16,6 @@ data object Login
 
 @Serializable
 data object Profile
+
+@Serializable
+data object CartRoute

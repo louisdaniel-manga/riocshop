@@ -34,4 +34,7 @@
     <string name="nav_profile">Profil</string>
     <string name="profile_guest">Connectez-vous pour accéder à votre profil et à votre panier.</string>
     <string name="profile_logout">Se déconnecter</string>
+    <string name="detail_add_to_cart">Ajouter au panier</string>
+    <string name="cart_added">Ajouté au panier</string>
+    <string name="cart_view">Voir</string>
 </resources>

@@ -24,11 +24,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,11 +54,33 @@ import com.example.riocshop.ui.components.FavoriteButton
 @Composable
 fun ProductDetailScreen(
     onBack: () -> Unit,
+    onLoginRequired: () -> Unit,
+    onOpenCart: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ProductDetailViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
     val isFavorite by viewModel.isFavorite.collectAsState()
+
+    val snackbarHostState = remember { SnackbarHostState() }
+    val addedMessage = stringResource(R.string.cart_added)
+    val viewLabel = stringResource(R.string.cart_view)
+
+    LaunchedEffect(Unit) {
+        viewModel.events.collect { event ->
+            when (event) {
+                ProductDetailEvent.LoginRequired -> onLoginRequired()
+                ProductDetailEvent.AddedToCart -> {
+                    val result = snackbarHostState.showSnackbar(
+                        message = addedMessage,
+                        actionLabel = viewLabel,
+                        duration = SnackbarDuration.Short
+                    )
+                    if (result == SnackbarResult.ActionPerformed) onOpenCart()
+                }
+            }
+        }
+    }
 
     Scaffold(
         modifier = modifier,

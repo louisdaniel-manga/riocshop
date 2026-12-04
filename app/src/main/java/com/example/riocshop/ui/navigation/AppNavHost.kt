@@ -30,9 +30,6 @@ fun AppNavHost(
         composable<Favorites> {
             FavoritesScreen(onProductClick = {navController.navigate(ProductDetail(it))})
         }
-        composable<ProductDetail> {
-            ProductDetailScreen(onBack = { navController.popBackStack() })
-        }
         composable<Profile> {
             ProfileScreen(onLoginClick = { navController.navigate(Login) })
         }
@@ -40,6 +37,13 @@ fun AppNavHost(
             LoginScreen(
                 onLoggedIn = { navController.popBackStack() },
                 onBack = { navController.popBackStack() }
+            )
+        }
+        composable<ProductDetail> {
+            ProductDetailScreen(
+                onBack = { navController.popBackStack() },
+                onLoginRequired = { navController.navigate(Login) },
+                onOpenCart = { navController.navigateToTopLevel(CartRoute) }
             )
         }
     }
