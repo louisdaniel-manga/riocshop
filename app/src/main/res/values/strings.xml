@@ -25,4 +25,10 @@
     <string name="sort_rating">Mieux notés</string>
     <string name="sort_title">Nom (A-Z)</string>
     <string name="list_empty">Aucun produit trouvé.</string>
+    <string name="login_title">Connexion</string>
+    <string name="login_username">Nom d\'utilisateur</string>
+    <string name="login_password">Mot de passe</string>
+    <string name="login_action">Se connecter</string>
+    <string name="login_hint">Compte de test : emilys / emilyspass</string>
+    <string name="error_invalid_credentials">Identifiants incorrects.</string>
 </resources>
