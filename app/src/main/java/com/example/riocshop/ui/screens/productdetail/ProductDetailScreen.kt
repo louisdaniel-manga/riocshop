@@ -43,6 +43,7 @@ import com.example.riocshop.R
 import com.example.riocshop.domain.model.Product
 import com.example.riocshop.domain.model.Review
 import com.example.riocshop.ui.components.ErrorView
+import com.example.riocshop.ui.components.FavoriteButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,6 +53,7 @@ fun ProductDetailScreen(
     viewModel: ProductDetailViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
+    val isFavorite by viewModel.isFavorite.collectAsState()
 
     Scaffold(
         modifier = modifier,
@@ -64,6 +66,11 @@ fun ProductDetailScreen(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.action_back)
                         )
+                    }
+                },
+                actions = {
+                    if (state is ProductDetailUiState.Success) {
+                        FavoriteButton(isFavorite = isFavorite, onClick = viewModel::onFavoriteClick)
                     }
                 }
             )

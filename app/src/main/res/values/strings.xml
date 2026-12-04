@@ -11,4 +11,9 @@
     <string name="detail_out_of_stock">Rupture de stock</string>
     <string name="detail_discount">-%1$.0f %%</string>
     <string name="detail_reviews">Avis</string>
+    <string name="fav_add">Ajouter aux favoris</string>
+    <string name="fav_remove">Retirer des favoris</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_favorites">Favoris</string>
+    <string name="favorites_empty">Aucun favori pour l\'instant. Touchez le coeur d\'un produit pour l\'ajouter ici.</string>
 </resources>
