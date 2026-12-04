@@ -49,6 +49,10 @@ import com.example.riocshop.domain.model.Product
 import com.example.riocshop.domain.model.Review
 import com.example.riocshop.ui.components.ErrorView
 import com.example.riocshop.ui.components.FavoriteButton
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.SnackbarHost
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -84,6 +88,7 @@ fun ProductDetailScreen(
 
     Scaffold(
         modifier = modifier,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {},
@@ -101,6 +106,24 @@ fun ProductDetailScreen(
                     }
                 }
             )
+        },
+        bottomBar = {
+            (state as? ProductDetailUiState.Success)?.let { success ->
+                Button(
+                    onClick = viewModel::onAddToCartClick,
+                    enabled = success.product.stock > 0,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.secondary,
+                        contentColor = MaterialTheme.colorScheme.onSecondary
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                        .navigationBarsPadding()
+                ) {
+                    Text(stringResource(R.string.detail_add_to_cart))
+                }
+            }
         }
     ) { innerPadding ->
         Box(Modifier.fillMaxSize().padding(innerPadding)) {

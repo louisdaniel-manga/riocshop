@@ -37,4 +37,13 @@
     <string name="detail_add_to_cart">Ajouter au panier</string>
     <string name="cart_added">Ajouté au panier</string>
     <string name="cart_view">Voir</string>
+    <string name="nav_cart">Panier</string>
+    <string name="cart_guest">Connectez-vous pour utiliser votre panier.</string>
+    <string name="cart_empty">Votre panier est vide.</string>
+    <string name="cart_total">Total</string>
+    <string name="cart_clear">Vider</string>
+    <string name="cart_remove">Retirer du panier</string>
+    <string name="cart_increase">Augmenter la quantité</string>
+    <string name="cart_decrease">Diminuer la quantité</string>
+    <string name="cart_unit_price">%1$.2f $ l\'unité</string>
 </resources>

@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.riocshop.ui.screens.cart.CartScreen
 import com.example.riocshop.ui.screens.favorites.FavoritesScreen
 import com.example.riocshop.ui.screens.login.LoginScreen
 import com.example.riocshop.ui.screens.productdetail.ProductDetailScreen
@@ -44,6 +45,12 @@ fun AppNavHost(
                 onBack = { navController.popBackStack() },
                 onLoginRequired = { navController.navigate(Login) },
                 onOpenCart = { navController.navigateToTopLevel(CartRoute) }
+            )
+        }
+        composable<CartRoute> {
+            CartScreen(
+                onLoginClick = { navController.navigate(Login) },
+                onProductClick = { navController.navigate(ProductDetail(it)) }
             )
         }
     }
