@@ -1,5 +1,6 @@
 package com.example.riocshop.di
 
+import com.example.riocshop.data.remote.AuthApi
 import com.example.riocshop.data.remote.ProductApi
 import dagger.Module
 import dagger.Provides
@@ -43,4 +44,7 @@ object NetworkModule {
     @Provides @Singleton
     fun provideProductApi(retrofit: Retrofit): ProductApi =
         retrofit.create(ProductApi::class.java)
+
+    @Provides @Singleton
+    fun provideAuthApi(retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
 }
