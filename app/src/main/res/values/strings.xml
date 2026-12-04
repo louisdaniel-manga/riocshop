@@ -16,4 +16,13 @@
     <string name="nav_home">Accueil</string>
     <string name="nav_favorites">Favoris</string>
     <string name="favorites_empty">Aucun favori pour l\'instant. Touchez le coeur d\'un produit pour l\'ajouter ici.</string>
+    <string name="search_hint">Rechercher un produit</string>
+    <string name="search_clear">Effacer la recherche</string>
+    <string name="category_all">Toutes</string>
+    <string name="sort_default">Par défaut</string>
+    <string name="sort_price_asc">Prix croissant</string>
+    <string name="sort_price_desc">Prix décroissant</string>
+    <string name="sort_rating">Mieux notés</string>
+    <string name="sort_title">Nom (A-Z)</string>
+    <string name="list_empty">Aucun produit trouvé.</string>
 </resources>

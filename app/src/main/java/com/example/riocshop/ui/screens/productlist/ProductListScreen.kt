@@ -2,6 +2,7 @@ package com.example.riocshop.ui.screens.productlist
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -38,20 +39,31 @@ fun ProductListScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val favoriteIds by viewModel.favoriteIds.collectAsState()
+    val query by viewModel.query.collectAsState()
+    val categories by viewModel.categories.collectAsState()
     Scaffold(
         modifier = modifier,
         topBar = {
             CenterAlignedTopAppBar(title = { Text(stringResource(R.string.app_name)) })
         }
     ) { innerPadding ->
-        ProductListContent(
-            state = state,
-            favoriteIds = favoriteIds,
-            onRetry = viewModel::loadProducts,
-            onProductClick = onProductClick,
-            onFavoriteClick = viewModel::onFavoriteClick,
-            modifier = Modifier.padding(innerPadding)
-        )
+        Column(Modifier.padding(innerPadding)) {
+            FilterBar(
+                query = query,
+                categories = categories,
+                onSearchChange = viewModel::onSearchChange,
+                onCategorySelected = viewModel::onCategorySelected,
+                onSortSelected = viewModel::onSortSelected
+            )
+            ProductListContent(
+                state = state,
+                favoriteIds = favoriteIds,
+                onRetry = viewModel::retry,
+                onProductClick = onProductClick,
+                onFavoriteClick = viewModel::onFavoriteClick,
+                modifier = Modifier.weight(1f)
+            )
+        }
     }
 }
 
@@ -76,23 +88,30 @@ fun ProductListContent(
                 modifier = Modifier.align(Alignment.Center)
             )
 
-            is ProductListUiState.Success -> LazyVerticalGrid(
-                columns = GridCells.Adaptive(minSize = 160.dp),
-                contentPadding = PaddingValues(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                items(state.products, key = { it.id }) { product ->
-                    ProductCard(
-                        title = product.title,
-                        price = product.price,
-                        rating = product.rating,
-                        thumbnail = product.thumbnail,
-                        isFavorite = product.id in favoriteIds,
-                        onClick = { onProductClick(product.id) },
-                        onFavoriteClick = { onFavoriteClick(product) }
-                    )
+            is ProductListUiState.Success ->
+                if (state.products.isEmpty()) {
+                Text(text = stringResource(R.string.list_empty),
+                    modifier = Modifier.align(Alignment.Center).padding(24.dp))
+            }
+            else {
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(minSize = 160.dp),
+                    contentPadding = PaddingValues(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    items(state.products, key = { it.id }) { product ->
+                        ProductCard(
+                            title = product.title,
+                            price = product.price,
+                            rating = product.rating,
+                            thumbnail = product.thumbnail,
+                            isFavorite = product.id in favoriteIds,
+                            onClick = { onProductClick(product.id) },
+                            onFavoriteClick = { onFavoriteClick(product) }
+                        )
+                    }
                 }
             }
         }
