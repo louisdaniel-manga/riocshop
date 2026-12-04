@@ -7,3 +7,6 @@ data object ProductList
 
 @Serializable
 data class ProductDetail(val productId: Int)
+
+@Serializable
+data object Favorites

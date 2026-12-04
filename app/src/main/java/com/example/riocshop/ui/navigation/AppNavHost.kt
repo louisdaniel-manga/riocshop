@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.riocshop.ui.screens.favorites.FavoritesScreen
 import com.example.riocshop.ui.screens.productdetail.ProductDetailScreen
 import com.example.riocshop.ui.screens.productlist.ProductListScreen
 
@@ -23,6 +24,9 @@ fun AppNavHost(
             ProductListScreen(
                 onProductClick = { id -> navController.navigate(ProductDetail(id)) }
             )
+        }
+        composable<Favorites> {
+            FavoritesScreen(onProductClick = {navController.navigate(ProductDetail(it))})
         }
         composable<ProductDetail> {
             ProductDetailScreen(onBack = { navController.popBackStack() })
