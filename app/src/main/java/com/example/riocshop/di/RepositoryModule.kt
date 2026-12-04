@@ -1,6 +1,8 @@
 package com.example.riocshop.di
 
+import com.example.riocshop.data.repository.FavoritesRepositoryImpl
 import com.example.riocshop.data.repository.ProductRepositoryImpl
+import com.example.riocshop.domain.repository.FavoritesRepository
 import com.example.riocshop.domain.repository.ProductRepository
 import dagger.Binds
 import dagger.Module
@@ -14,4 +16,7 @@ abstract class RepositoryModule {
 
     @Binds @Singleton
     abstract fun bindProductRepository(impl: ProductRepositoryImpl): ProductRepository
+
+    @Binds @Singleton
+    abstract fun bindFavoritesRepository(impl: FavoritesRepositoryImpl) : FavoritesRepository
 }
